@@ -40,9 +40,21 @@
         
         <label for="file-img" class="btn-global" title="Originalbild (PNG/JPG) laden">1. Bild laden</label>
         <input type="file" id="file-img" accept="image/png, image/jpeg, image/bmp, image/webp" style="display: none;">
+
+        <label for="video-upload" class="btn-global" title="Video (MP4/WebM) laden und live als HAM abspielen">Video laden</label>
+        <input type="file" id="video-upload" accept="video/mp4,video/webm,video/ogg,.mp4,video/*" style="display: none;">
+        <button id="btn-video-play" class="btn-global" disabled>▶ Play</button>
+        <select id="video-fps" title="Ziel-FPS für Video → .hamv" style="background:#333; color:#fff; border:1px solid #555; border-radius:4px; padding:4px 6px; font-size:12px;">
+            <option value="10">10 fps</option>
+            <option value="15" selected>15 fps</option>
+            <option value="25">25 fps</option>
+            <option value="30">30 fps</option>
+        </select>
+        <button id="btn-video-convert" class="btn-global btn-success" disabled title="Alle Frames des Videos im gewählten HAM-Format als .hamv speichern">Video → .hamv</button>
+        <span id="video-status" style="font-size: 11px; color: #aaa;"></span>
         
-        <label for="file-bin" class="btn-global btn-success" title="Gepacktes HAM-File laden">.ham laden</label>
-        <input type="file" id="file-bin" accept=".ham" style="display: none;">
+        <label for="file-bin" class="btn-global btn-success" title="Gepacktes HAM-Bild (.ham) oder HAM-Video (.hamv) laden">.ham/.hamv laden</label>
+        <input type="file" id="file-bin" accept=".ham,.hamv" style="display: none;">
         
         <button id="btn-test-images" class="btn-global" title="Prozedural erzeugte Testbilder (4 Bit/pix HAM)">Testbilder</button>
 

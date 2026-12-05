@@ -664,6 +664,17 @@ export function initHamBuilderMode(appState, containerEl) {
     
     handleFormatChange();
 
+    // Hook für Live-Video-Frames aus src/main.js
+    appState.onVideoFrame = async (imageData) => {
+        appState.originalImageData = imageData;
+        renderSourcePane();
+        await triggerEncode();
+    };
+    appState.onDecodedFrame = (imageData) => {
+        appState.decodedImageData = imageData;
+        ctxDec.putImageData(imageData, 0, 0);
+    };
+
     // 5. HAUPT-ENCODER LOGIK
     const btnEncode = document.getElementById('btn-encode');
     const btnSave = document.getElementById('btn-save');
