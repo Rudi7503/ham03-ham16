@@ -225,9 +225,9 @@ Anker: Bit15 = 0
        Farbe: r = r5<<3, g = g5<<3, b = b5<<3
 
 Delta: Bit15 = 1, Bit14 = Turbo
-       Bit13..10 = dr (4 Bit, vorzeichenbehaftet, −8…7)
-       Bit9..5   = dg (5 Bit, vorzeichenbehaftet, −16…15)
-       Bit4..0   = db (5 Bit, vorzeichenbehaftet, −16…15)
+       Bit13..9 = dr (5 Bit, vorzeichenbehaftet, −16…15)
+       Bit8..4  = dg (5 Bit, vorzeichenbehaftet, −16…15)
+       Bit3..0  = db (4 Bit, vorzeichenbehaftet, −8…7, ×2 skaliert)
 ```
 
 ### 4.2 HAM12 (Bit11 = Modusbit)
@@ -321,16 +321,16 @@ Nutzlast: `0x06 0x7F 0xC2 0x44`
 
 ### 6.2 Familie B — HAM16
 
-`W=3`, `H=1`, `step=(4,4,4)`. Nutzlast (6 Byte): `0x30 0xFF 0xB4 0xFE 0xCF 0x02`
-= Wörter `0x30FF`, `0xB4FE`, `0xCF02`.
+`W=3`, `H=1`, `step=(4,4,4)`. Nutzlast (6 Byte): `0x30 0xFF 0xBA 0x7E 0xC7 0x82`
+= Wörter `0x30FF`, `0xBA7E`, `0xC782`.
 
 | px | Wort | Bedeutung | Ergebnis |
 |---|---|---|---|
 | 0 | `0x30FF` | Anker r5=12, g5=7, b5=31 | (96, 56, 248) |
-| 1 | `0xB4FE` | Delta dr=−3, dg=+7, db=−2 | (84, 84, 240) |
-| 2 | `0xCF02` | Delta Turbo dr=+3, dg=−8, db=+2 | (132, 0, 255) |
+| 1 | `0xBA7E` | Delta dr=−3, dg=+7, db=−2 (×2) | (84, 84, 232) |
+| 2 | `0xC782` | Delta Turbo dr=+3, dg=−8, db=+2 (×2) | (132, 0, 255) |
 
-Prüfpunkte: Klemmung (Grün 84−128 → 0, Blau 240+32 → 255) und Turbo ×4.
+Prüfpunkte: Klemmung (Grün 84−128 → 0, Blau 232+64 → 255) und Turbo ×4.
 
 ### 6.3 Familie B — HAM12
 

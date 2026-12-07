@@ -42,8 +42,8 @@ export async function encodeHam12_16(origData, imgW, imgH, format, stepVal, stra
                 let m = isTurbo ? 4 : 1;
                 let csr = sr * m, csg = sg * m, csb = sb * m;
                 if (format === "HAM16") {
-                    let dr = clamp(Math.round(diffR / csr), -8, 7), dg = clamp(Math.round(diffG / csg), -16, 15), db = clamp(Math.round(diffB / csb), -16, 15);
-                    let nr = clamp(c_acc.r + dr * csr, 0, 255), ng = clamp(c_acc.g + dg * csg, 0, 255), nb = clamp(c_acc.b + db * csb, 0, 255);
+                    let dr = clamp(Math.round(diffR / csr), -16, 15), dg = clamp(Math.round(diffG / csg), -16, 15), db = clamp(Math.round(diffB / (csb * 2)), -8, 7);
+                    let nr = clamp(c_acc.r + dr * csr, 0, 255), ng = clamp(c_acc.g + dg * csg, 0, 255), nb = clamp(c_acc.b + db * 2 * csb, 0, 255);
                     branches.push({ cmd: { isAnchor: false, format: "HAM16", isTurbo, dr, dg, db }, r: nr, g: ng, b: nb });
                 } else {
                     let dr = clamp(Math.round(diffR / csr), -4, 3), dg = clamp(Math.round(diffG / csg), -8, 7), db = clamp(Math.round(diffB / csb), -4, 3);
@@ -136,7 +136,7 @@ export function packHam12_16(commands, format) {
         let cmd = commands[i], w = 0;
         if (format === "HAM16") {
             if (cmd.isAnchor) w = ((cmd.r5 & 31) << 10) | ((cmd.g5 & 31) << 5) | (cmd.b5 & 31);
-            else w = 0x8000 | ((cmd.isTurbo ? 1 : 0) << 14) | ((cmd.dr & 15) << 10) | ((cmd.dg & 31) << 5) | (cmd.db & 31);
+            else w = 0x8000 | ((cmd.isTurbo ? 1 : 0) << 14) | ((cmd.dr & 31) << 9) | ((cmd.dg & 31) << 4) | (cmd.db & 15);
         } else {
             if (cmd.isAnchor) w = ((cmd.b10 & 1) << 10) | ((cmd.r3 & 7) << 7) | ((cmd.g4 & 15) << 3) | (cmd.b3 & 7);
             else w = 0x800 | ((cmd.isTurbo ? 1 : 0) << 10) | ((cmd.dr & 7) << 7) | ((cmd.dg & 15) << 3) | (cmd.db & 7);
@@ -159,9 +159,9 @@ export function unpackHam12_16(packedData, format, totalPixels) {
                 let r5 = (w >> 10) & 31, g5 = (w >> 5) & 31, b5 = w & 31;
                 commands[i] = { isAnchor: true, format, r5, g5, b5, r: r5 << 3, g: g5 << 3, b: b5 << 3 };
             } else {
-                let dr = (w >> 10) & 15; dr = (dr & 8) ? dr - 16 : dr;
-                let dg = (w >> 5) & 31;  dg = (dg & 16) ? dg - 32 : dg;
-                let db = w & 31;         db = (db & 16) ? db - 32 : db;
+                let dr = (w >> 9) & 31; dr = (dr & 16) ? dr - 32 : dr;
+                let dg = (w >> 4) & 31; dg = (dg & 16) ? dg - 32 : dg;
+                let db = w & 15;        db = (db & 8) ? db - 16 : db;
                 commands[i] = { isAnchor: false, format, isTurbo: ((w >> 14) & 1) === 1, dr, dg, db };
             }
         } else {
@@ -190,9 +190,10 @@ export function decodeHam12_16(commands, imgW, imgH, stepVal) {
             r = cmd.r; g = cmd.g; b = cmd.b;
         } else {
             let m = cmd.isTurbo ? 4 : 1;
+            const bMul = (cmd.format === "HAM16") ? 2 : 1;
             r = clamp(r + cmd.dr * sr * m, 0, 255);
             g = clamp(g + cmd.dg * sg * m, 0, 255);
-            b = clamp(b + cmd.db * sb * m, 0, 255);
+            b = clamp(b + cmd.db * bMul * sb * m, 0, 255);
         }
         let outIdx = i * 4;
         out[outIdx] = r; out[outIdx + 1] = g; out[outIdx + 2] = b; out[outIdx + 3] = 255;

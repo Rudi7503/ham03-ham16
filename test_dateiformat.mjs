@@ -52,18 +52,18 @@ const px = (buf, i) => [buf[i * 4], buf[i * 4 + 1], buf[i * 4 + 2]];
         { isAnchor: false, format: 'HAM16', isTurbo: true, dr: 3, dg: -8, db: 2 }
     ];
     const packed = packHam12_16(cmds, 'HAM16');
-    const erwarteteBytes = [0x30, 0xFF, 0xB4, 0xFE, 0xCF, 0x02];
-    check('§6.2 HAM16 Nutzlast 30FF B4FE CF02', eq(Array.from(packed), erwarteteBytes),
+    const erwarteteBytes = [0x30, 0xFF, 0xBA, 0x7E, 0xC7, 0x82];
+    check('§6.2 HAM16 Nutzlast 30FF BA7E C782', eq(Array.from(packed), erwarteteBytes),
         Array.from(packed).map(b => '0x' + b.toString(16).padStart(2, '0')).join(' '));
 
     const out = decodeHam12_16(unpackHam12_16(packed, 'HAM16', 3), 3, 1, { r: 4, g: 4, b: 4 });
-    const erwartet = [[96, 56, 248], [84, 84, 240], [132, 0, 255]];
+    const erwartet = [[96, 56, 248], [84, 84, 232], [132, 0, 255]];
     let ok = true, detail = '';
     for (let i = 0; i < 3; i++) {
         const got = px(out, i);
         if (!eq(got, erwartet[i])) { ok = false; detail += ` px${i}: ${got} statt ${erwartet[i]};`; }
     }
-    check('§6.2 HAM16 → (96,56,248) (84,84,240) (132,0,255)', ok, detail);
+    check('§6.2 HAM16 → (96,56,248) (84,84,232) (132,0,255)', ok, detail);
 }
 
 // ===== §6.3 HAM12 =====

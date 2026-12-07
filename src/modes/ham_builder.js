@@ -157,21 +157,14 @@ export function initHamBuilderMode(appState, containerEl) {
                     <label>Format:</label>
                     <select id="format">
                         <optgroup label="Gemischte 32-Bit-Formate">
-                        <option value="HAM_32BIT_44444444">HAM 32-Bit 44444444 (4/4/4/4/4/4/4/4)  4.0 Bit/pixel</option>
                         <option value="HAM_32BIT_53535353">HAM 32-Bit 53535353 (5/3/5/3/5/3/5/3)  4.0 Bit/pixel</option>
                         <option value="HAM_32BIT_63436343" selected>HAM 32-Bit 63436343 (6/3/4/3/6/3/4/3)  4.0 Bit/pixel</option>
-                        <option value="HAM_32BIT_6446444">HAM 32-Bit 6446444  (6/4/4/6/4/4/4)   4.6 Bit/pixel</option>
                         <option value="HAM_32BIT_5454545">HAM 32-Bit 5454545  (5/4/5/4/5/4/5)    4.6 Bit/pixel</option>
                         <option value="HAM_32BIT_6454544">HAM 32-Bit 6454544  (6/4/5/4/5/4/4)    4.6 Bit/pixel</option>
                         <option value="HAM_32BIT_655655">HAM 32-Bit 655655   (6/5/5/6/5/5)      5.3 Bit/pixel</option>
-                        <option value="HAM_32BIT_844844">HAM 32-Bit 844844   (8/4/4/8/4/4)      5.3 Bit/pixel</option>
-                        <option value="HAM_32BIT_846554">HAM 32-Bit 846554   (8/4/6/5/5/4)      5.3 Bit/pixel</option>
                         <option value="HAM_32BIT_646565">HAM 32-Bit 646565   (6/4/6/5/6/5)      5.3 Bit/pixel</option>
                         <option value="HAM_32BIT_86666">HAM 32-Bit 86666    (8/6/6/6/6)        6.4 Bit/pixel</option>
                         <option value="HAM_32BIT_85865">HAM 32-Bit 85865    (8/5/8/6/5)        6.4 Bit/pixel</option>
-                        <option value="HAM_32BIT_12_5555">HAM 32-Bit 12_5555  (12/5/5/5/5)      6.4 Bit/pixel</option>
-                        <option value="HAM_32BIT_12_686">HAM 32-Bit 12_686   (12/6/8/6)        8.0 Bit/pixel</option>
-                        <option value="HAM_32BIT_8888">HAM 32-Bit 8888     (8/8/8/8)          8.0 Bit/pixel</option>
                         </optgroup>
                         <optgroup label="Reine HAM-Modi (jeder Bildpunkt dasselbe Format)">
                         <option value="HAM03">HAM03  3 Bit · 4 Slots · kein Turbo</option>
